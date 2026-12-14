@@ -141,11 +141,7 @@ docs/            figures and the full result tables
 - **The prior is not free**: about 12 ms per 256 x 256 tile in this NumPy/OpenCV implementation.
 - **The pretrained models know only the synthetic families.**
 
-## Citation
 
-```
-D. M. S. Bhatti, "HyDef: Hybrid Defect-Aware Segmentation of Small Defects in Semiconductor Inspection Images,
-With a Stride Set by the Defect Size," manuscript, 2026.
 ```
 
 ## Licence
