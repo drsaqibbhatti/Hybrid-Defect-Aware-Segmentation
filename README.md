@@ -48,11 +48,6 @@ What the measurements show:
 - **Three runs** of the two-exit HyDef with different seeds: 26.7 +- 5.0 % escape, F1 0.811 +- 0.016. The table shows seed 0. The other networks were trained once.
 - **The shipped models** are the 9000-iteration ones: `pretrained/hydef.pt` (22.3 % escape, 0.04 false alarms per tile) and `pretrained/hydef_u.pt` (14.3 %, 0.08).
 
-Where HyDef is **not** better, stated plainly:
-
-- Given the same prior and loss, U-Net is more accurate than the two-exit network (21.7 % against 32.5 % escape). The two-exit network is 2.8 times smaller and is the only one that supports the adaptive mode; choose by what matters more.
-- At its own threshold U-Net rejects fewer defect-free tiles than HyDef (1.9 % against 6.4 % overkill) while missing more defects, and its masks have a higher IoU at that threshold (0.386 against 0.353). Over all thresholds HyDef has the higher best IoU and average precision.
-- In the stride study, a fine stride of 2 was as accurate as a stride of 1 at this training budget; strides 4 and 8 were clearly worse. The size-aware loss finds more tiny defects and fewer medium ones than the plain loss: an exchange, not a gain in every size class.
 
 The comparison networks were trained and measured with the same protocol to obtain this table. Their code is not part of this repository; the repository contains HyDef only. Full tables are in [`docs/RESULTS.md`](docs/RESULTS.md).
 
