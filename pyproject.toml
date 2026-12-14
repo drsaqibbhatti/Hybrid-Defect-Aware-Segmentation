@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hydef"
+version = "1.0.0"
+description = "HyDef: hybrid defect-aware segmentation of small defects in semiconductor inspection images"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [{ name = "D. M. Saqib Bhatti" }]
+dependencies = ["numpy", "scipy", "opencv-python-headless", "torch", "pyyaml"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+hydef = "hydef.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["hydef*"]

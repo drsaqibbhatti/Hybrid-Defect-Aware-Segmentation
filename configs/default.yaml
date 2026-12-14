@@ -1,0 +1,19 @@
+# HyDef training configuration (the values used for the paper).
+backbone: two_exit     # two_exit (HyDef-Net, supports the adaptive mode) or unet (HyDef-U, most accurate in the paper)
+iters: 3000            # training iterations
+batch: 6               # crops per iteration
+crop: 128              # crop size in pixels
+lr: 0.002              # AdamW, cosine schedule, 100 warm-up iterations
+weight_decay: 0.0001
+p_defect: 0.6          # share of crops that contain a defect (placed anywhere in the crop)
+loss_mode: size_aware  # size_aware (HyDef) or plain (focal + Dice)
+lam_inst: 0.5          # weight of the per-defect recall term
+lam_coarse: 0.5        # weight of the coarse-exit loss
+with_prior: true       # pattern-reference prior channels
+min_defect_px: 2       # smallest defect to be found; sets the fine stride (stride <= min_defect_px / 2)
+stem_ch: 16
+fine_ch: 16
+fine_dilations: [1, 2, 1]
+ctx_ch: [32, 64, 96]
+seed: 0
+threads: 0             # 0 = PyTorch default

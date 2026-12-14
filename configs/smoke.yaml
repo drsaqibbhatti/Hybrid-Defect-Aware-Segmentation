@@ -1,0 +1,4 @@
+# A two-minute run to check that everything works. Not a useful model.
+iters: 150
+batch: 4
+crop: 96
